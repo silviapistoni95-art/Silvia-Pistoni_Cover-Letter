@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silvia Pistoni · HR Business Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F2; --ink:#1E1B18; --muted:#6B635B; --line:#E6DED4;
+    --accent:#E2552D; --accent-soft:#FBE3D9; --calm:#2F5D62; --calm-soft:#DCEBEA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;padding:48px 20px 64px}
+  .wrap{max-width:760px;margin:0 auto}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:10px 0 14px;font-weight:700}
+  h1 em{font-style:normal;color:var(--accent)}
+  h2{font-family:Fraunces,Georgia,serif;font-size:24px;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:15px;margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 40px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+  section{margin-bottom:48px}
+  .hint{font-size:13px;color:var(--muted);margin-bottom:16px}
+
+
+  /* Lifecycle */
+  .stages{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative}
+  .stages::before{content:"";position:absolute;left:6%;right:6%;top:27px;height:2px;background:var(--line);z-index:0}
+  .stage{position:relative;z-index:1;background:none;border:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted)}
+  .dot{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:22px;transition:.2s}
+  .stage span{font-size:13px;font-weight:600}
+  .stage:hover .dot{border-color:var(--accent)}
+  .stage.on .dot{background:var(--accent);border-color:var(--accent);transform:scale(1.08)}
+  .stage.on span{color:var(--ink)}
+  .panel{margin-top:18px;background:var(--accent-soft);border-radius:14px;padding:20px 22px;min-height:104px}
+  .panel h3{font-size:16px;margin-bottom:4px}
+  .panel p{font-size:15px}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{perspective:900px;height:190px;cursor:pointer;background:none;border:0;font:inherit;text-align:left}
+  .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .card.flip .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+  .front{background:#fff;border:1px solid var(--line)}
+  .front .ico{font-size:28px}
+  .front b{font-size:17px;display:block}
+  .front small{color:var(--muted);font-size:12px}
+  .back{background:var(--calm);color:#fff;transform:rotateY(180deg);font-size:14px;justify-content:center}
+
+  /* Push back */
+  .push{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn{text-decoration:none;display:inline-block;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;padding:12px 20px;border-radius:12px;cursor:pointer;transition:.15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .quote{flex:1;min-width:240px;font-family:Fraunces,Georgia,serif;font-size:18px;color:var(--calm)}
+
+
+  /* Human first */
+  .kit{display:flex;flex-wrap:wrap;gap:10px}
+  .item{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;gap:8px;align-items:center;transition:.2s}
+  .item.off{opacity:.35;text-decoration:line-through}
+  .item.core{border:2px solid var(--accent);background:var(--accent-soft)}
+  .item.shake{animation:shake .4s}
+  @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+  .verdict{margin-top:18px;background:#fff;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:16px 20px;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.4;min-height:64px;transition:opacity .2s}
+  .cta{background:var(--ink);color:#fff;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .cta h2{color:#fff}
+  .cta p{color:#CFC7BE;font-size:15px}
+  .cta .btn{background:var(--accent)}
+  .offclock{background:var(--calm-soft);border-radius:14px;padding:18px 22px;font-size:15px}
+  footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+
+  @media (max-width:640px){
+    .stages{grid-template-columns:repeat(3,1fr);row-gap:16px}
+    .stages::before{display:none}
+    .cards{grid-template-columns:1fr}
+    .card{height:150px}
+    .letter{padding:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Cover letter · HR Business Partner</div>
+    <h1>Hi, I'm Silvia.<br>I do <em>people</em>, from hello to goodbye.</h1>
+    <p class="sub">HR Business Partner in a tech company within an international group.</p>
+    <div class="chips">
+      <span class="chip">🧭 5+ years in HR</span>
+      <span class="chip">🎯 Recruiting → HRBP</span>
+      <span class="chip">🇮🇹 Italian labour law & CCNL</span>
+      <span class="chip">🌍 International group, English-first</span>
+      <span class="chip">🤖 Builds her own AI tools</span>
+      <span class="chip">❤️ Human first, always</span>
+      <span class="chip">🧶 Crochet teacher on demand</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>What I actually do</h2>
+    <p class="hint">The full employee lifecycle. Click a stage.</p>
+    <div class="stages" id="stages"></div>
+    <div class="panel" id="panel"></div>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <p class="hint">Click a card to flip it.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>Fair warning</h2>
+    <p class="hint">I'll tell you when something won't hold up. Try it.</p>
+    <div class="push">
+      <button class="btn ghost" id="pushBtn">Ask Silvia to push back</button>
+      <div class="quote" id="quote">&nbsp;</div>
+    </div>
+  </section>
+
+  <section class="human">
+    <h2>The non-negotiable</h2>
+    <p class="hint">Everything I bring can be traded, tuned or automated. Try removing something.</p>
+    <div class="kit" id="kit"></div>
+    <div class="verdict" id="verdict">Laws change. Tools change. Frameworks get replaced. People stay at the centre.</div>
+  </section>
+  <section>
+    <h2>Off the clock 🧶</h2>
+    <div class="offclock">I crochet, and I can teach anyone, even the people who swear they can't. Turns out it's a lot like HR: patience, one stitch at a time, and knowing how to fix a knot without unravelling the whole thing.</div>
+  </section>
+
+  <footer>Silvia Pistoni · [City, Italy] · [LinkedIn URL]</footer>
+</div>
+
+<script>
+const stages = [
+  {i:"🔍", t:"Hire", h:"Where it all started", p:"Years in recruiting taught me what a good hire looks like. Today hiring is just the starting point: I follow people through the whole lifecycle and beyond, writing the policies and frameworks that shape how the company works."},
+  {i:"👋", t:"Onboard", h:"Day one counts", p:"I design onboarding flows and probation plans, with objectives you can actually measure. Goodbye to vague goals like \"settle in well\"."},
+  {i:"🌱", t:"Grow", h:"Careers that make sense", p:"Career ladders, levels of responsibility, promotions and internal mobility. Every level has clear criteria, so the decisions hold up in a spreadsheet and under pay-transparency rules."},
+  {i:"📊", t:"Review", h:"Performance & pay", p:"I run performance cycles and salary reviews end to end: benchmarking, budget scenarios, calibration, and checking every number before it reaches payroll."},
+  {i:"🛠️", t:"Fix", h:"When things get messy", p:"Policies, team conflicts and candid feedback to leaders. I'm direct, but never dramatic."},
+  {i:"🚪", t:"Exit", h:"Goodbyes done right", p:"Resignations, terminations and reorganisations, handled by the book (notice periods, CCNL, outplacement) and with real care for the person who is leaving."}
+];
+
+const cards = [
+  {i:"💬", t:"Radical candour", s:"Debate hard, commit fully", b:"I give leaders the feedback they need, not the feedback they want. Clear, specific and kind."},
+  {i:"📈", t:"Data over gut", s:"Numbers first, then opinions", b:"Salary reviews, career ladders and retention risks all start from the data. Gut feeling comes second."},
+  {i:"🤖", t:"AI-native HR", s:"Automate the boring bits", b:"I've built AI skills for job descriptions, probation plans and internal moves, so HR time goes to people instead of paperwork."}
+];
+
+const pushbacks = [
+  "\"That policy reads fine to us. Now let's read it as the employee it affects.\"",
+  "\"A big raise for one person sounds great, until the rest of the team works out the gap.\"",
+  "\"If a process only works when someone remembers it, the problem isn't the people. It's the process.\"",
+  "\"Leaders' words weigh double. Let's pick the calm version before the team hears it.\"",
+  "\"We can do it. But let's document why, before someone asks.\""
+];
+
+// Lifecycle
+const st = document.getElementById('stages'), panel = document.getElementById('panel');
+stages.forEach((s, k) => {
+  const b = document.createElement('button');
+  b.className = 'stage'; b.innerHTML = `<div class="dot">${s.i}</div><span>${s.t}</span>`;
+  b.onclick = () => show(k); st.appendChild(b);
+});
+function show(k){
+  [...st.children].forEach((c, j) => c.classList.toggle('on', j === k));
+  panel.innerHTML = `<h3>${stages[k].h}</h3><p>${stages[k].p}</p>`;
+}
+show(0);
+
+// Cards
+const cd = document.getElementById('cards');
+cards.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'card';
+  b.innerHTML = `<div class="inner"><div class="face front"><div class="ico">${c.i}</div><div><b>${c.t}</b><small>${c.s}</small></div></div><div class="face back">${c.b}</div></div>`;
+  b.onclick = () => b.classList.toggle('flip'); cd.appendChild(b);
+});
+
+// Push back
+let last = -1;
+document.getElementById('pushBtn').onclick = () => {
+  let n; do { n = Math.floor(Math.random() * pushbacks.length); } while (n === last); last = n;
+  document.getElementById('quote').textContent = pushbacks[n];
+};
+
+// Human first
+const kit = [
+  {i:"⚖️", t:"Labour law"}, {i:"📊", t:"Data"}, {i:"🤖", t:"AI tools"},
+  {i:"🧩", t:"Frameworks"}, {i:"📋", t:"Policies"}, {i:"❤️", t:"Human first", core:true}
+];
+const vEl = document.getElementById('verdict'), kEl = document.getElementById('kit');
+const defaultV = vEl.textContent;
+kit.forEach(k => {
+  const b = document.createElement('button');
+  b.className = 'item' + (k.core ? ' core' : '');
+  b.innerHTML = `<span>${k.i}</span>${k.t}`;
+  b.onclick = () => {
+    if (k.core) {
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      vEl.innerHTML = "Not this one. Human first is how I work, not a trade-off. Take it away and I'm not the person you're hiring.";
+      return;
+    }
+    b.classList.toggle('off');
+    const offs = kEl.querySelectorAll('.off').length;
+    vEl.textContent = offs ? `Fine, ${offs === 1 ? "that one can" : "those can"} change. The world does too. I'll adapt.` : defaultV;
+  };
+  kEl.appendChild(b);
+});
+</script>
+</body>
+</html>
